@@ -66,7 +66,47 @@ function details(y, dark=false){const name=$('name').value.trim()||'আপনা
 function drawVictoryFlag(x,y,w,h,tilt=0){ctx.save();ctx.translate(x,y);ctx.rotate(tilt);ctx.strokeStyle='#3c352d';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,-8);ctx.lineTo(0,h+35);ctx.stroke();ctx.beginPath();ctx.moveTo(3,0);ctx.quadraticCurveTo(w*.42,h*.12,w,h*.04);ctx.lineTo(w*.92,h*.72);ctx.quadraticCurveTo(w*.43,h*.62,3,h*.8);ctx.closePath();ctx.fillStyle='#006a4e';ctx.fill();ctx.beginPath();ctx.arc(w*.48,h*.4,w*.17,0,Math.PI*2);ctx.fillStyle='#f42a41';ctx.fill();ctx.restore()}
 function drawVictoryWreath(cx,cy,r){ctx.save();for(let i=0;i<28;i++){const a=i*Math.PI*2/28;const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.72;ctx.fillStyle=i%3===0?'#f4f0df':(i%3===1?'#e7a13a':'#c72e3b');ctx.beginPath();ctx.arc(x,y,10,0,Math.PI*2);ctx.fill()}ctx.strokeStyle='#e8d7a6';ctx.lineWidth=8;ctx.beginPath();ctx.ellipse(cx,cy,r*.72,r*.52,0,0,Math.PI*2);ctx.stroke();ctx.restore()}
 function drawVictoryFallback(){const g=ctx.createLinearGradient(0,0,0,1080);g.addColorStop(0,'#9fc5d4');g.addColorStop(.52,'#e5d8bd');g.addColorStop(1,'#264c38');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1080);ctx.fillStyle='#294d39';for(let i=0;i<16;i++){const x=i*78-15;ctx.beginPath();ctx.arc(x,650+(i%3)*18,105,Math.PI,Math.PI*2);ctx.fill()}ctx.fillStyle='#7b8580';ctx.beginPath();ctx.moveTo(390,790);ctx.lineTo(470,330);ctx.lineTo(520,790);ctx.lineTo(545,260);ctx.lineTo(595,790);ctx.lineTo(660,360);ctx.lineTo(690,790);ctx.closePath();ctx.fill();ctx.fillStyle='#c6c9c2';ctx.beginPath();ctx.moveTo(440,790);ctx.lineTo(500,380);ctx.lineTo(535,790);ctx.lineTo(560,320);ctx.lineTo(600,790);ctx.lineTo(640,410);ctx.lineTo(660,790);ctx.closePath();ctx.fill();ctx.fillStyle='#365d3f';ctx.fillRect(0,790,1080,290);drawVictoryFlag(160,330,245,160,-.12);drawVictoryFlag(850,380,210,140,.08);drawVictoryWreath(540,800,115)}
-function drawVictoryScene(variant){ctx.save();if(victoryBg.complete&&victoryBg.naturalWidth&&!victoryPhotoFailed){const scale=Math.max(1080/victoryBg.width,1080/victoryBg.height),sw=1080/scale,sh=1080/scale;ctx.drawImage(victoryBg,(victoryBg.width-sw)/2,(victoryBg.height-sh)/2,sw,sh,0,0,1080,1080)}else drawVictoryFallback();const wash=ctx.createLinearGradient(0,0,0,1080);wash.addColorStop(0,'rgba(3,25,37,.50)');wash.addColorStop(.48,'rgba(3,25,37,.15)');wash.addColorStop(1,'rgba(3,25,37,.76)');ctx.fillStyle=wash;ctx.fillRect(0,0,1080,1080);drawVictoryFlag(85,210,205,135,-.1);drawVictoryFlag(845,230,180,120,.08);drawVictoryWreath(540,745,104);ctx.strokeStyle='rgba(255,255,255,.92)';ctx.lineWidth=6;ctx.strokeRect(23,23,1034,1034);ctx.strokeStyle='#e9c36c';ctx.lineWidth=2;ctx.strokeRect(39,39,1002,1002);logoAt(65,55,225,90);ctx.textAlign='right';ctx.fillStyle='#fff';ctx.font='800 17px Manrope';ctx.fillText('BANGLADESH • 16 DECEMBER',1010,112);ctx.textAlign='center';ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=18;ctx.font='700 36px "Hind Siliguri",Manrope,Arial';ctx.fillText('১৬ ডিসেম্বর',540,370);ctx.font='900 67px "Hind Siliguri",Manrope,Arial';ctx.fillText('মহান বিজয় দিবসের শুভেচ্ছা',540,465);ctx.shadowBlur=0;ctx.fillStyle='#f4d27b';ctx.fillRect(385,495,310,5);ctx.fillStyle='rgba(4,25,33,.72)';ctx.fillRect(0,855,1080,225);portraitAt(540,925,54,'#f4d27b');const n=$('name').value.trim(),d=$('designation').value.trim();ctx.fillStyle='#fff';ctx.font='700 24px "Hind Siliguri",Manrope,Arial';ctx.fillText(n||'iZma Travel & Tour',540,1010);if(d){ctx.fillStyle='#d7e7ee';ctx.font='500 17px Manrope';ctx.fillText(d,540,1037)}ctx.fillStyle='#f4d27b';ctx.font='600 15px Manrope';ctx.fillText('www.izmatravel.com',540,1060);ctx.restore()}
+function drawVictoryScene(variant){
+  ctx.save();
+  const bg=ctx.createLinearGradient(0,0,1080,1080);
+  bg.addColorStop(0,'#063d2e');bg.addColorStop(.55,'#07543b');bg.addColorStop(1,'#032b22');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,1080,1080);
+  // Subtle flag-inspired glow and red sun
+  const glow=ctx.createRadialGradient(285,470,30,285,470,470);
+  glow.addColorStop(0,'rgba(244,42,65,.26)');glow.addColorStop(1,'rgba(244,42,65,0)');
+  ctx.fillStyle=glow;ctx.fillRect(0,0,700,1000);
+  ctx.fillStyle='rgba(0,0,0,.13)';
+  for(let i=0;i<13;i++){const x=20+i*88;ctx.beginPath();ctx.arc(x,845+(i%3)*18,92,Math.PI,Math.PI*2);ctx.fill()}
+  // Fine double frame
+  ctx.strokeStyle='rgba(255,255,255,.76)';ctx.lineWidth=5;ctx.strokeRect(24,24,1032,1032);
+  ctx.strokeStyle='rgba(244,210,123,.8)';ctx.lineWidth=2;ctx.strokeRect(40,40,1000,1000);
+  // Large personalized portrait on the left
+  ctx.save();ctx.fillStyle='#f42a41';ctx.beginPath();ctx.arc(290,470,244,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#f5e5bf';ctx.lineWidth=13;ctx.beginPath();ctx.arc(290,470,226,0,Math.PI*2);ctx.stroke();ctx.restore();
+  portraitAt(290,470,210,'#f5e5bf');
+  // Small flag accents
+  drawVictoryFlag(85,155,155,96,-.08);
+  ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,.88)';ctx.font='30px Arial';
+  ctx.fillText('✦   ✦   ✦',290,755);
+  // Greeting copy on the right
+  ctx.textAlign='center';ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=12;
+  ctx.fillStyle='#f5d27b';ctx.font='700 30px "Hind Siliguri",Manrope,Arial';
+  ctx.fillText('১৬ ডিসেম্বর',755,245);
+  ctx.fillStyle='#fff';ctx.font='700 58px "Hind Siliguri",Manrope,Arial';
+  textWrap('মহান বিজয় দিবস',755,345,540,72,2,'center');
+  ctx.font='700 42px "Hind Siliguri",Manrope,Arial';ctx.fillStyle='#f5d27b';
+  ctx.fillText('শুভেচ্ছা',755,485);
+  ctx.shadowBlur=0;ctx.fillStyle='rgba(255,255,255,.88)';ctx.fillRect(570,520,370,3);
+  ctx.fillStyle='#fff';ctx.font='400 23px "Hind Siliguri",Manrope,Arial';
+  textWrap($('message').value||'সকল শহীদদের প্রতি গভীর শ্রদ্ধা।',755,575,490,36,5,'center');
+  // Personal name and footer
+  const n=$('name').value.trim(),d=$('designation').value.trim();
+  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='700 30px "Hind Siliguri",Manrope,Arial';
+  textWrap(n||'আপনার নাম',290,835,490,38,1,'center');
+  if(d){ctx.fillStyle='#d8eee5';ctx.font='500 19px Manrope,"Hind Siliguri",Arial';textWrap(d,290,870,490,25,1,'center')}
+  ctx.fillStyle='#d9c18a';ctx.font='600 17px Manrope';ctx.fillText('Made with iZma Greeting Studio',540,1018);
+  ctx.restore();
+}
 function draw(){const W=1080,H=1080,occ=$('occasion').value.split('|'),msg=$('message').value;ctx.clearRect(0,0,W,H);
 if(design==='royal'){
 ctx.fillStyle='#f4f8fc';ctx.fillRect(0,0,W,H);ctx.fillStyle=C.navy;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(1080,0);ctx.lineTo(1080,265);ctx.quadraticCurveTo(540,350,0,265);ctx.closePath();ctx.fill();ctx.fillStyle=C.gold;ctx.beginPath();ctx.moveTo(0,264);ctx.quadraticCurveTo(540,350,1080,264);ctx.lineTo(1080,278);ctx.quadraticCurveTo(540,364,0,278);ctx.closePath();ctx.fill();logoAt(65,45,255,110);ctx.textAlign='right';ctx.fillStyle='#d8eafb';ctx.font='800 18px Manrope';ctx.fillText('A MOMENT TO CELEBRATE',1000,110);ctx.fillStyle=C.navy;ctx.font='800 17px Manrope';ctx.textAlign='center';ctx.fillText('A PERSONAL GREETING FROM IZMA',540,335);ctx.fillStyle=C.gold;ctx.fillRect(465,355,150,5);ctx.fillStyle=C.navy;ctx.font='700 49px "Hind Siliguri",Manrope,Arial';textWrap(occ[0],540,425,850,60,2,'center');ctx.fillStyle=C.blue;ctx.font='700 27px Manrope';textWrap(occ[1],540,495,850,37,2,'center');portraitAt(540,660,112);ctx.fillStyle='#263f59';ctx.font='400 24px "Hind Siliguri",Manrope,Arial';textWrap(msg,540,825,820,37,3,'center');details(950,false);ctx.fillStyle=C.navy;ctx.fillRect(0,1025,1080,55);ctx.fillStyle=C.gold;ctx.font='700 20px Manrope';ctx.textAlign='center';ctx.fillText('iZma TRAVEL & TOUR   •   www.izmatravel.com',540,1060);
