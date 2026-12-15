@@ -60,23 +60,35 @@ ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(photo,dx,d
 function wrap(text,x,y,maxWidth,lineHeight,maxLines){ctx.textAlign='center';const words=(text||'').split(/\s+/);let line='',lines=[];for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);lines.slice(0,maxLines).forEach((s,i)=>ctx.fillText(s,x,y+i*lineHeight))}
 function drawVictory(){
 const W=1080,H=1512;
-const sky=ctx.createLinearGradient(0,0,0,820);sky.addColorStop(0,'#bde8ff');sky.addColorStop(.62,'#fffdf2');sky.addColorStop(1,'#e9f2d5');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
-ctx.fillStyle='#ffffff';ctx.globalAlpha=.5;[[160,120,110],[850,170,150],[560,65,90]].forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
-ctx.fillStyle='#a90020';ctx.font='800 64px Manrope,Arial';ctx.textAlign='left';ctx.fillText('iZMA',72,100);ctx.fillStyle='#145c2d';ctx.font='700 28px Manrope,Arial';ctx.fillText('Travel & Tours',76,138);
-ctx.textAlign='right';ctx.fillStyle='#145c2d';ctx.font='italic 700 25px Manrope,Arial';ctx.fillText('Fly with IZMA…',1005,72);ctx.fillText('Travel with Confidence…',1005,105);
-const bx=95,by=180,bw=890,bh=530;ctx.fillStyle='#087a3d';ctx.fillRect(bx-8,by-8,bw+16,bh+16);ctx.save();ctx.beginPath();ctx.roundRect(bx,by,bw,bh,20);ctx.clip();drawPhoto(bx,by,bw,bh);ctx.restore();
-ctx.fillStyle='#087a3d';ctx.font='700 34px "Hind Siliguri",Arial';ctx.textAlign='center';ctx.fillText('লাখো শহীদের রক্তে রাঙানো আমাদের এই দেশ',540,790);
-ctx.fillStyle='#102d1c';ctx.font='700 44px "Hind Siliguri",Arial';ctx.fillText('আমাদের এই বাংলাদেশ',540,850);
-ctx.fillStyle='#087a3d';ctx.beginPath();ctx.roundRect(100,890,880,150,28);ctx.fill();ctx.fillStyle='#fff';ctx.font='700 88px "Hind Siliguri",Arial';ctx.fillText('১৬ ডিসেম্বর',540,992);
-ctx.fillStyle='#d71920';ctx.font='800 104px "Hind Siliguri",Arial';ctx.fillText('মহান বিজয় দিবস',540,1150);
-ctx.fillStyle='#087a3d';ctx.font='700 43px "Hind Siliguri",Arial';ctx.fillText('এর শুভেচ্ছা ও শ্রদ্ধা',540,1210);
-ctx.fillStyle='#1c3024';ctx.font='600 28px "Hind Siliguri",Arial';wrap($('message').value||'যাঁদের আত্মত্যাগে আমরা পেয়েছি স্বাধীন বাংলাদেশ, তাঁদের প্রতি রইল বিনম্র শ্রদ্ধা।',540,1270,920,42,2);
-const nm=$('name').value.trim();if(nm){ctx.fillStyle='#087a3d';ctx.font='700 28px "Hind Siliguri",Arial';ctx.fillText(nm,540,1365)}
-ctx.fillStyle='#075b2c';ctx.fillRect(0,1400,W,112);
-ctx.fillStyle='#fff';ctx.font='700 31px Manrope,Arial';ctx.fillText('iZma Travel & Tour  |  www.izmatravel.com',540,1468);
-ctx.fillStyle='#e31b23';ctx.beginPath();ctx.arc(930,1460,30,0,Math.PI*2);ctx.fill();ctx.fillStyle='#087a3d';ctx.fillRect(870,1430,120,60);
-}
-function render(){
+const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#a9e2ff');sky.addColorStop(.45,'#fffef7');sky.addColorStop(1,'#e7f3c9');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+// soft clouds and green landscape
+ctx.fillStyle='rgba(255,255,255,.72)';[[170,90,100],[440,70,115],[860,120,130]].forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()});
+ctx.fillStyle='#2c8b43';ctx.beginPath();ctx.moveTo(0,380);ctx.quadraticCurveTo(260,300,540,390);ctx.lineTo(540,1160);ctx.lineTo(0,1160);ctx.fill();
+ctx.fillStyle='#a90020';ctx.font='800 66px Manrope,Arial';ctx.textAlign='left';ctx.fillText('iZMA',58,90);ctx.fillStyle='#145c2d';ctx.font='700 29px Manrope,Arial';ctx.fillText('Travel & Tours',64,130);
+ctx.textAlign='right';ctx.fillStyle='#145c2d';ctx.font='italic 700 27px Manrope,Arial';ctx.fillText('Fly with IZMA…',1020,58);ctx.fillText('Travel with Confidence…',1020,94);
+// Bangladesh flag on a pole
+ctx.strokeStyle='#657b83';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(76,170);ctx.lineTo(76,380);ctx.stroke();
+ctx.fillStyle='#087a3d';ctx.beginPath();ctx.moveTo(80,178);ctx.lineTo(300,205);ctx.lineTo(280,315);ctx.lineTo(80,290);ctx.closePath();ctx.fill();
+ctx.fillStyle='#e31b23';ctx.beginPath();ctx.arc(185,245,43,0,Math.PI*2);ctx.fill();
+// Shaheed Minar-inspired silhouette at upper center
+ctx.fillStyle='#f5f5f0';ctx.fillRect(340,250,22,135);ctx.fillRect(390,215,25,170);ctx.fillRect(445,250,22,135);ctx.fillStyle='#d71920';ctx.beginPath();ctx.arc(402,298,58,0,Math.PI*2);ctx.fill();
+// left-side photo frame - user's uploaded image appears here
+const bx=48,by=430,bw=535,bh=690;ctx.fillStyle='#087a3d';ctx.beginPath();ctx.roundRect(bx-12,by-12,bw+24,bh+24,38);ctx.fill();
+ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(bx,by,bw,bh,28);ctx.fill();
+ctx.save();ctx.beginPath();ctx.roundRect(bx+18,by+18,bw-36,bh-36,18);ctx.clip();drawPhoto(bx+18,by+18,bw-36,bh-36);ctx.restore();
+ctx.strokeStyle='#e5b653';ctx.lineWidth=5;ctx.beginPath();ctx.roundRect(bx+8,by+8,bw-16,bh-16,24);ctx.stroke();
+// right side headline and Bengali message
+ctx.textAlign='center';ctx.fillStyle='#111';ctx.font='700 29px "Hind Siliguri",Arial';wrap('লাখো শহীদের রক্তে রাঙানো আমাদের এই দেশ, আমাদের এই বাংলাদেশ...',800,260,430,42,3);
+ctx.fillStyle='#087a3d';ctx.beginPath();ctx.roundRect(610,405,430,125,22);ctx.fill();ctx.fillStyle='#fff';ctx.font='700 75px "Hind Siliguri",Arial';ctx.fillText('১৬ ডিসেম্বর',825,493);
+ctx.fillStyle='#d71920';ctx.font='800 72px "Hind Siliguri",Arial';wrap('মহান বিজয় দিবস',825,625,440,82,2);
+ctx.fillStyle='#087a3d';ctx.font='700 37px "Hind Siliguri",Arial';ctx.fillText('এর শুভেচ্ছা ও শ্রদ্ধা',825,790);
+ctx.fillStyle='#1c3024';ctx.font='600 27px "Hind Siliguri",Arial';wrap($('message').value||'যাঁদের আত্মত্যাগে আমরা পেয়েছি স্বাধীন বাংলাদেশ, তাঁদের প্রতি রইল বিনম্র শ্রদ্ধা।',825,875,420,40,5);
+const nm=$('name').value.trim();if(nm){ctx.fillStyle='#087a3d';ctx.font='700 29px "Hind Siliguri",Arial';ctx.fillText(nm,825,1100)}
+// patriotic brush-stroke footer caption
+ctx.fillStyle='#075b2c';ctx.beginPath();ctx.moveTo(25,1190);ctx.quadraticCurveTo(260,1145,580,1200);ctx.lineTo(600,1320);ctx.quadraticCurveTo(300,1360,25,1315);ctx.closePath();ctx.fill();
+ctx.fillStyle='#fff';ctx.font='700 37px "Hind Siliguri",Arial';ctx.fillText('লাল-সবুজের পতাকা',305,1248);ctx.fillStyle='#ffe32e';ctx.font='700 39px "Hind Siliguri",Arial';ctx.fillText('চিরদিন উড়ুক গর্বের সঙ্গে…',305,1305);
+ctx.fillStyle='#075b2c';ctx.fillRect(0,1380,W,132);ctx.fillStyle='#fff';ctx.font='700 32px Manrope,Arial';ctx.fillText('WhatsApp  510880809     |     0558144478',540,1457);ctx.font='600 22px Manrope,Arial';ctx.fillText('iZma Travel & Tour  •  www.izmatravel.com',540,1492);
+}function render(){
 const [W,H]=dims();if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
 const p=palettes[theme],scale=W/1080;ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,1080,1080);
 const ratio=H/W;const isStory=ratio>1.2,isWide=ratio<.8;
