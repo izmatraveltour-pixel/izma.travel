@@ -20,11 +20,10 @@ main{max-width:1240px;margin:auto;padding:0 22px 35px;display:grid;grid-template
 .panel{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 35px #12395b0b;overflow:hidden}.panel-head{background:linear-gradient(120deg,var(--navy),#0d568b);color:white;padding:17px 20px}.panel-head strong{font-size:15px}.panel-head p{margin:4px 0 0;font-size:11px;color:#d5e8f8}
 .controls{padding:18px 20px}.group{margin-bottom:17px}.group-title{font-size:10px;letter-spacing:1.5px;color:#8293a5;font-weight:800;margin:0 0 10px;text-transform:uppercase}
 label{display:block;font-size:11px;font-weight:800;color:#2c4964;margin-bottom:6px}.field{margin-bottom:12px}.field input,.field select,.field textarea{width:100%;border:1px solid #d8e3ed;background:#fbfdff;border-radius:10px;padding:10px 11px;font:500 12px Manrope,"Hind Siliguri",Arial;color:var(--ink);outline:none}.field textarea{min-height:76px;resize:vertical;line-height:1.6}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #0876b918}.file-input{padding:8px!important;font-size:11px!important}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{border:0;border-radius:11px;padding:12px 15px;font:800 12px Manrope,sans-serif;cursor:pointer}.primary{background:linear-gradient(100deg,#0876b9,#07558e);color:#fff;box-shadow:0 8px 18px #0876b926}.secondary{background:#edf5fb;color:#124b78;border:1px solid #d8e8f4}.wide{width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:11px;padding:12px 15px;font:800 12px Manrope,sans-serif;cursor:pointer}.primary{background:linear-gradient(100deg,#0876b9,#07558e);color:#fff;box-shadow:0 8px 18px #0876b926}.secondary{background:#edf5fb;color:#124b78;border:1px solid #d8e8f4}.wide{width:100%}
 .preview{padding:18px}.preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.preview-head h2{font-size:14px;color:var(--navy);margin:0}.live{font-size:10px;font-weight:800;color:#218157;background:#eaf8f0;border-radius:30px;padding:7px 10px}.stage{background:linear-gradient(135deg,#eaf1f8,#f8fafc);border:1px solid #e1e9f1;border-radius:14px;min-height:400px;padding:16px;display:flex;justify-content:center;align-items:center}.canvas-wrap{width:100%;max-width:700px;line-height:0;overflow:hidden;border-radius:4px;box-shadow:0 15px 38px #092b5524}canvas{width:100%;height:auto;display:block;background:#fff}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.note{font-size:10px;color:var(--muted);line-height:1.6;margin:11px 2px 0}.privacy{background:#f4f8fb;border-radius:9px;padding:9px;font-size:10px;color:#63788e;line-height:1.5;margin-top:12px}
 footer{text-align:center;padding:20px;color:#7d8fa1;font-size:10px}footer b{color:var(--navy)}
-@media(max-width:900px){main{grid-template-columns:1fr}.preview{order:0}.editor{order:1}.stage{min-height:0}.canvas-wrap{max-width:620px}}
+@media(max-width:900px){main{grid-template-columns:1fr}.stage{min-height:0}.canvas-wrap{max-width:620px}}
 @media(max-width:520px){header{padding:9px 13px}.brand img{width:100px}.brand b{font-size:9px;padding-left:9px}.back{font-size:10px;padding:9px}.intro{padding:24px 15px 16px}.intro p{font-size:12px}main{padding:0 12px 25px;gap:13px}.preview{padding:11px}.controls{padding:15px}.panel-head{padding:15px}.stage{padding:7px}.actions{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -34,98 +33,51 @@ footer{text-align:center;padding:20px;color:#7d8fa1;font-size:10px}footer b{colo
 <main>
 <section class="panel editor"><div class="panel-head"><strong>Card settings</strong><p>Changes appear instantly in the preview.</p></div><div class="controls">
 <div class="group"><p class="group-title">01 / Your photo</p><div class="field"><label for="photo">Upload photo / ছবি নির্বাচন করুন</label><input class="file-input" id="photo" type="file" accept="image/*"></div><div class="two"><div class="field"><label for="fit">Photo fit</label><select id="fit"><option value="cover">Fill frame</option><option value="contain">Show full photo</option></select></div><div class="field"><label for="position">Photo position</label><select id="position"><option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option></select></div></div></div>
-<div class="group"><p class="group-title">02 / Card format</p><div class="field"><label>Selected design format</label><input value="Victory Day · 5×7 inch portrait" disabled></div></div><b>Royal Navy</b></button><button class="template" data-theme="sky" aria-pressed="false" type="button"><div class="swatch sky"></div><b>Sky Blue</b></button><button class="template" data-theme="gold" aria-pressed="false" type="button"><div class="swatch gold"></div><b>Gold Luxe</b></button><button class="template" data-theme="victory" aria-pressed="false" type="button"><div class="swatch victory"></div><b>১৬ ডিসেম্বর বিজয় দিবস</b></button></div></div>
-<div class="group"><p class="group-title">03 / Your message</p><div class="field"><label for="occasion">Occasion</label><select id="occasion"><option>Warm Wishes</option><option>Happy Birthday</option><option>Happy Anniversary</option><option>Eid Mubarak</option><option>Jummah Mubarak</option><option>Happy Victory Day</option><option>মহান বিজয় দিবস</option><option>Saudi National Day</option><option>Congratulations</option><option>Travel Memories</option></select></div><div class="field"><label for="name">Name</label><input id="name" maxlength="60" placeholder="Your name / আপনার নাম"></div><div class="field"><label for="designation">Title / Designation (optional)</label><input id="designation" maxlength="70" placeholder="e.g. Sales Manager"></div><div class="field"><label for="message">Message</label><textarea id="message" maxlength="240" placeholder="Write your greeting here...">Wishing you happiness, success and beautiful moments always.</textarea></div></div>
-<button class="btn primary wide" id="reset" type="button">Reset card settings</button>
-<div class="privacy">🔒 Your photo stays on your device. It is processed in your browser and is not uploaded to our website.</div>
+<div class="group"><p class="group-title">02 / Card format</p><div class="two"><div class="field"><label for="format">Format</label><select id="format"><option value="5x7">5 × 7 Portrait</option><option value="square">Square</option><option value="portrait">Social Portrait</option><option value="landscape">Landscape</option><option value="story">Story (WhatsApp)</option></select></div><div class="field"><label for="quality">Image quality</label><select id="quality"><option value="1080">Standard</option><option value="1500" selected>High</option><option value="2000">Ultra</option></select></div></div></div>
+<div class="group"><p class="group-title">03 / Design</p><div class="field"><label for="theme">Choose design</label><select id="theme"><option value="victory">Bangladesh Victory Day</option><option value="navy">Royal Navy</option><option value="sky">Sky Blue</option><option value="gold">Gold Luxe</option></select></div></div>
+<div class="group"><p class="group-title">04 / Your message</p><div class="field"><label for="occasion">Occasion / Headline</label><input id="occasion" maxlength="70" value="মহান বিজয় দিবস"></div><div class="field"><label for="name">Name</label><input id="name" maxlength="60" placeholder="Your name / আপনার নাম"></div><div class="field"><label for="designation">Title / Designation (optional)</label><input id="designation" maxlength="70" placeholder="e.g. Sales Manager"></div><div class="field"><label for="message">Message</label><textarea id="message" maxlength="240">যাঁদের আত্মত্যাগে আমরা পেয়েছি স্বাধীন বাংলাদেশ, তাঁদের প্রতি রইল বিনম্র শ্রদ্ধা।</textarea></div></div>
+<button class="btn secondary wide" id="reset" type="button">Reset card settings</button><div class="privacy">🔒 Your photo stays on your device. It is processed in your browser and is not uploaded to our website.</div>
 </div></section>
-<section class="panel preview"><div class="preview-head"><h2>Live card preview</h2><span class="live">● LIVE</span></div><div class="stage"><div class="canvas-wrap"><canvas id="card" width="1080" height="1080"></canvas></div></div><div class="actions"><button class="btn primary" id="download" type="button">↓ Download PNG</button><button class="btn secondary" id="share" type="button">↗ Share card</button></div><p class="note">Choose Square for Facebook posts, Portrait for social posts, Landscape for banners, or Story for WhatsApp and Instagram stories. Download size changes the actual image resolution.</p></section>
+<section class="panel preview"><div class="preview-head"><h2>Live card preview</h2><span class="live">● LIVE PREVIEW</span></div><div class="stage"><div class="canvas-wrap"><canvas id="card" width="1080" height="1512"></canvas></div></div><div class="actions"><button class="btn primary" id="download" type="button">↓ Download PNG</button><button class="btn secondary" id="share" type="button">↗ Share card</button></div><p class="note" id="status" aria-live="polite">Upload a photo to see it in your card. You can change the format and design anytime.</p></section>
 </main>
 <footer><b>iZma Travel & Tour</b> · Your Journey, Our Priority · www.izmatravel.com</footer>
 <script>
-(()=>{
+(function(){
+'use strict';
 const $=id=>document.getElementById(id),canvas=$('card'),ctx=canvas.getContext('2d');
-let photo=null,theme='victory';
-const sizes={square:[1,1],portrait:[4,5],landscape:[16,9],story:[9,16],'5x7':[5,7]};
-const palettes={navy:{bg:'#092b55',accent:'#e5b653',text:'#ffffff',soft:'#d8eafb'},sky:{bg:'#e7f5ff',accent:'#0876b9',text:'#092b55',soft:'#456780'},gold:{bg:'#071c35',accent:'#d6ad62',text:'#fff8e9',soft:'#eadbbd'},victory:{bg:'#f8f5e9',accent:'#087a3d',text:'#102d1c',soft:'#365b42'}};
-function dims(){const q=Number($('quality').value);return [Math.round(q*5/7),q]}
-function roundedRect(x,y,w,h,r,fill){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill()}
-function drawPhoto(x,y,w,h){if(!photo){ctx.fillStyle='#dceaf5';ctx.fillRect(x,y,w,h);ctx.fillStyle='#7893aa';ctx.font='700 30px Manrope,Arial';ctx.textAlign='center';ctx.fillText('ADD YOUR PHOTO',x+w/2,y+h/2);return}
-const fit=$('fit').value,scale=fit==='cover'?Math.max(w/photo.width,h/photo.height):Math.min(w/photo.width,h/photo.height);
-const dw=photo.width*scale,dh=photo.height*scale;
-let dx=x+(w-dw)/2,dy=y+(h-dh)/2;
-if($('position').value==='top')dy=y;if($('position').value==='bottom')dy=y+h-dh;
-ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(photo,dx,dy,dw,dh);ctx.restore()}
-function wrap(text,x,y,maxWidth,lineHeight,maxLines){ctx.textAlign='center';const words=(text||'').split(/\s+/);let line='',lines=[];for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);lines.slice(0,maxLines).forEach((s,i)=>ctx.fillText(s,x,y+i*lineHeight))}
-function drawVictory(){
-const W=1080,H=1512;
-const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#a9e2ff');sky.addColorStop(.45,'#fffef7');sky.addColorStop(1,'#e7f3c9');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
-// soft clouds and green landscape
-ctx.fillStyle='rgba(255,255,255,.72)';[[170,90,100],[440,70,115],[860,120,130]].forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()});
-ctx.fillStyle='#2c8b43';ctx.beginPath();ctx.moveTo(0,380);ctx.quadraticCurveTo(260,300,540,390);ctx.lineTo(540,1160);ctx.lineTo(0,1160);ctx.fill();
-ctx.fillStyle='#a90020';ctx.font='800 66px Manrope,Arial';ctx.textAlign='left';ctx.fillText('iZMA',58,90);ctx.fillStyle='#145c2d';ctx.font='700 29px Manrope,Arial';ctx.fillText('Travel & Tours',64,130);
-ctx.textAlign='right';ctx.fillStyle='#145c2d';ctx.font='italic 700 27px Manrope,Arial';ctx.fillText('Fly with IZMA…',1020,58);ctx.fillText('Travel with Confidence…',1020,94);
-// Bangladesh flag on a pole
-ctx.strokeStyle='#657b83';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(76,170);ctx.lineTo(76,380);ctx.stroke();
-ctx.fillStyle='#087a3d';ctx.beginPath();ctx.moveTo(80,178);ctx.lineTo(300,205);ctx.lineTo(280,315);ctx.lineTo(80,290);ctx.closePath();ctx.fill();
-ctx.fillStyle='#e31b23';ctx.beginPath();ctx.arc(185,245,43,0,Math.PI*2);ctx.fill();
-// Shaheed Minar-inspired silhouette at upper center
-ctx.fillStyle='#f5f5f0';ctx.fillRect(340,250,22,135);ctx.fillRect(390,215,25,170);ctx.fillRect(445,250,22,135);ctx.fillStyle='#d71920';ctx.beginPath();ctx.arc(402,298,58,0,Math.PI*2);ctx.fill();
-// left-side photo frame - user's uploaded image appears here
-const bx=48,by=430,bw=535,bh=690;ctx.fillStyle='#087a3d';ctx.beginPath();ctx.roundRect(bx-12,by-12,bw+24,bh+24,38);ctx.fill();
-ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(bx,by,bw,bh,28);ctx.fill();
-ctx.save();ctx.beginPath();ctx.roundRect(bx+18,by+18,bw-36,bh-36,18);ctx.clip();drawPhoto(bx+18,by+18,bw-36,bh-36);ctx.restore();
-ctx.strokeStyle='#e5b653';ctx.lineWidth=5;ctx.beginPath();ctx.roundRect(bx+8,by+8,bw-16,bh-16,24);ctx.stroke();
-// right side headline and Bengali message
-ctx.textAlign='center';ctx.fillStyle='#111';ctx.font='700 29px "Hind Siliguri",Arial';wrap('লাখো শহীদের রক্তে রাঙানো আমাদের এই দেশ, আমাদের এই বাংলাদেশ...',800,260,430,42,3);
-ctx.fillStyle='#087a3d';ctx.beginPath();ctx.roundRect(610,405,430,125,22);ctx.fill();ctx.fillStyle='#fff';ctx.font='700 75px "Hind Siliguri",Arial';ctx.fillText('১৬ ডিসেম্বর',825,493);
-ctx.fillStyle='#d71920';ctx.font='800 72px "Hind Siliguri",Arial';wrap('মহান বিজয় দিবস',825,625,440,82,2);
-ctx.fillStyle='#087a3d';ctx.font='700 37px "Hind Siliguri",Arial';ctx.fillText('এর শুভেচ্ছা ও শ্রদ্ধা',825,790);
-ctx.fillStyle='#1c3024';ctx.font='600 27px "Hind Siliguri",Arial';wrap($('message').value||'যাঁদের আত্মত্যাগে আমরা পেয়েছি স্বাধীন বাংলাদেশ, তাঁদের প্রতি রইল বিনম্র শ্রদ্ধা।',825,875,420,40,5);
-const nm=$('name').value.trim();if(nm){ctx.fillStyle='#087a3d';ctx.font='700 29px "Hind Siliguri",Arial';ctx.fillText(nm,825,1100)}
-// patriotic brush-stroke footer caption
-ctx.fillStyle='#075b2c';ctx.beginPath();ctx.moveTo(25,1190);ctx.quadraticCurveTo(260,1145,580,1200);ctx.lineTo(600,1320);ctx.quadraticCurveTo(300,1360,25,1315);ctx.closePath();ctx.fill();
-ctx.fillStyle='#fff';ctx.font='700 37px "Hind Siliguri",Arial';ctx.fillText('লাল-সবুজের পতাকা',305,1248);ctx.fillStyle='#ffe32e';ctx.font='700 39px "Hind Siliguri",Arial';ctx.fillText('চিরদিন উড়ুক গর্বের সঙ্গে…',305,1305);
-ctx.fillStyle='#075b2c';ctx.fillRect(0,1380,W,132);ctx.fillStyle='#fff';ctx.font='700 32px Manrope,Arial';ctx.fillText('WhatsApp  510880809     |     0558144478',540,1457);ctx.font='600 22px Manrope,Arial';ctx.fillText('iZma Travel & Tour  •  www.izmatravel.com',540,1492);
-}function render(){
-const [W,H]=dims();if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
-const p=palettes[theme],scale=W/1080;ctx.setTransform(scale,0,0,scale,0,0);
-if(theme==='victory'){
-ctx.clearRect(0,0,1080,1512);
-drawVictory();
-ctx.setTransform(1,0,0,1,0,0);
-return;
-}
-ctx.clearRect(0,0,1080,1080);
-const ratio=H/W;const isStory=ratio>1.2,isWide=ratio<.8;
-ctx.fillStyle=p.bg;ctx.fillRect(0,0,1080,1080);
-if(theme==='sky'){ctx.fillStyle='#d5edfc';ctx.fillRect(0,0,1080,1080)}
-if(theme==='gold'){ctx.strokeStyle=p.accent;ctx.lineWidth=5;ctx.strokeRect(28,28,1024,1024);ctx.strokeRect(43,43,994,994)}
-let photoBox;
-if(isStory){photoBox={x:75,y:95,w:930,h:470}}
-else if(isWide){photoBox={x:70,y:160,w:940,h:440}}
-else{photoBox={x:90,y:95,w:900,h:565}}
-roundedRect(photoBox.x-7,photoBox.y-7,photoBox.w+14,photoBox.h+14,24,p.accent);
-ctx.save();ctx.beginPath();ctx.roundRect(photoBox.x,photoBox.y,photoBox.w,photoBox.h,18);ctx.clip();drawPhoto(photoBox.x,photoBox.y,photoBox.w,photoBox.h);ctx.restore();
-const logo=new Image(); // logo is decorative; card remains functional if it is unavailable
-const occ=$('occasion').value,name=$('name').value.trim(),title=$('designation').value.trim(),message=$('message').value.trim();
-ctx.textAlign='center';ctx.fillStyle=p.accent;ctx.font='800 24px Manrope,Arial';ctx.fillText('iZMA TRAVEL & TOUR',540,isStory?625:(isWide?660:730));
-ctx.fillStyle=p.text;ctx.font='800 54px "Hind Siliguri",Manrope,Arial';wrap(occ,540,isStory?710:(isWide?735:815),900,64,2);
-ctx.fillStyle=p.soft;ctx.font='500 29px "Hind Siliguri",Manrope,Arial';wrap(message,540,isStory?815:(isWide?825:900),880,43,3);
-if(name){ctx.fillStyle=p.text;ctx.font='700 30px "Hind Siliguri",Manrope,Arial';ctx.fillText(name,540,isStory?965:(isWide?950:1000))}
-if(title){ctx.fillStyle=p.soft;ctx.font='500 19px Manrope,"Hind Siliguri",Arial';ctx.fillText(title,540,isStory?1000:(isWide?980:1030))}
-ctx.fillStyle=p.accent;ctx.fillRect(390,1044,300,3);
-ctx.fillStyle=p.soft;ctx.font='600 17px Manrope,Arial';ctx.fillText('www.izmatravel.com',540,1070);
-ctx.setTransform(1,0,0,1,0,0);
-}
-function loadPhoto(file){if(!file)return;if(!file.type.startsWith('image/')){alert('Please select an image file.');return}const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{photo=img;render();URL.revokeObjectURL(url)};img.onerror=()=>{alert('This photo could not be opened. Please choose another image.');URL.revokeObjectURL(url)};img.src=url}
+let photo=null,photoUrl=null;
+const themes={navy:{bg:'#092b55',accent:'#e5b653',text:'#ffffff',soft:'#d8eafb'},sky:{bg:'#e7f5ff',accent:'#0876b9',text:'#092b55',soft:'#456780'},gold:{bg:'#071c35',accent:'#d6ad62',text:'#fff8e9',soft:'#eadbbd'},victory:{bg:'#f8f5e9',accent:'#087a3d',text:'#102d1c',soft:'#365b42'}};
+const ratios={square:[1,1],portrait:[4,5],landscape:[16,9],story:[9,16],'5x7':[5,7]};
+function roundRect(x,y,w,h,r,fill){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}}
+function textLines(text,x,y,maxWidth,lineHeight,maxLines){ctx.textAlign='center';const words=String(text||'').split(/\s+/);let line='',lines=[];for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);lines.slice(0,maxLines).forEach((s,i)=>ctx.fillText(s,x,y+i*lineHeight))}
+function drawPhoto(x,y,w,h){ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();if(photo){const fit=$('fit').value,scale=fit==='cover'?Math.max(w/photo.width,h/photo.height):Math.min(w/photo.width,h/photo.height),dw=photo.width*scale,dh=photo.height*scale;let dx=x+(w-dw)/2,dy=y+(h-dh)/2;if($('position').value==='top')dy=y;if($('position').value==='bottom')dy=y+h-dh;ctx.fillStyle='#e2edf5';ctx.fillRect(x,y,w,h);ctx.drawImage(photo,dx,dy,dw,dh)}else{ctx.fillStyle='#dceaf5';ctx.fillRect(x,y,w,h);ctx.fillStyle='#7893aa';ctx.textAlign='center';ctx.font='700 30px Manrope,Arial';ctx.fillText('YOUR PHOTO WILL APPEAR HERE',x+w/2,y+h/2)}ctx.restore()}
+function drawVictory(W,H){const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#b5e6ff');bg.addColorStop(.55,'#fffef7');bg.addColorStop(1,'#e5f1d3');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ctx.fillStyle='#087a3d';ctx.beginPath();ctx.arc(W*.83,H*.15,Math.min(W,H)*.075,0,Math.PI*2);ctx.fill();
+ctx.fillStyle='#a90020';ctx.beginPath();ctx.arc(W*.83,H*.15,Math.min(W,H)*.035,0,Math.PI*2);ctx.fill();
+ctx.fillStyle='#145c2d';ctx.font='800 '+Math.round(W*.045)+'px Manrope,Arial';ctx.textAlign='left';ctx.fillText('iZMA TRAVEL & TOUR',W*.06,H*.065);
+const margin=W*.065,top=H*.13,photoH=H*.53;roundRect(margin-8,top-8,W-2*margin+16,photoH+16,28,'#087a3d');roundRect(margin,top,W-2*margin,photoH,22,'#fff');drawPhoto(margin+12,top+12,W-2*margin-24,photoH-24);
+ctx.textAlign='center';ctx.fillStyle='#087a3d';ctx.font='700 '+Math.round(W*.052)+'px "Hind Siliguri",Arial';textLines($('occasion').value||'মহান বিজয় দিবস',W/2,top+photoH+H*.09,W*.88,W*.065,2);
+ctx.fillStyle='#173c25';ctx.font='500 '+Math.round(W*.027)+'px "Hind Siliguri",Arial';textLines($('message').value,W/2,top+photoH+H*.17,W*.84,W*.04,4);
+const nm=$('name').value.trim(),title=$('designation').value.trim();ctx.fillStyle='#087a3d';ctx.font='700 '+Math.round(W*.03)+'px "Hind Siliguri",Arial';if(nm)ctx.fillText(nm,W/2,H*.91);ctx.fillStyle='#365b42';ctx.font='500 '+Math.round(W*.021)+'px Manrope,Arial';if(title)ctx.fillText(title,W/2,H*.94);
+ctx.fillStyle='#075b2c';ctx.fillRect(0,H*.965,W,H*.035);ctx.fillStyle='#fff';ctx.font='600 '+Math.round(W*.018)+'px Manrope,Arial';ctx.fillText('www.izmatravel.com  |  iZma Travel & Tour',W/2,H*.989)}
+function render(){const format=$('format').value,q=Number($('quality').value),ratio=ratios[format],W=q,H=Math.round(q*ratio[1]/ratio[0]);canvas.width=W;canvas.height=H;ctx.clearRect(0,0,W,H);
+const theme=$('theme').value,p=themes[theme];if(theme==='victory'){drawVictory(W,H);return}
+ctx.fillStyle=p.bg;ctx.fillRect(0,0,W,H);const portrait=H>W*1.15,wide=W>H*1.15;
+ctx.strokeStyle=p.accent;ctx.lineWidth=Math.max(4,W*.006);ctx.strokeRect(W*.025,H*.018,W*.95,H*.964);
+let x,y,w,h;if(portrait){x=W*.08;y=H*.08;w=W*.84;h=H*.47}else if(wide){x=W*.07;y=H*.13;w=W*.86;h=H*.54}else{x=W*.08;y=H*.07;w=W*.84;h=H*.55}
+roundRect(x-6,y-6,w+12,h+12,18,p.accent);roundRect(x,y,w,h,14,'#fff');drawPhoto(x+8,y+8,w-16,h-16);
+const base=portrait?H*.65:(wide?H*.73:H*.70);ctx.textAlign='center';ctx.fillStyle=p.accent;ctx.font='800 '+Math.round(W*.027)+'px Manrope,Arial';ctx.fillText('iZMA TRAVEL & TOUR',W/2,base);
+ctx.fillStyle=p.text;ctx.font='800 '+Math.round(W*.052)+'px "Hind Siliguri",Manrope,Arial';textLines($('occasion').value,W/2,base+H*.07,W*.86,H*.065,2);
+ctx.fillStyle=p.soft;ctx.font='500 '+Math.round(W*.026)+'px "Hind Siliguri",Manrope,Arial';textLines($('message').value,W/2,base+H*.17,W*.84,H*.04,3);
+const nm=$('name').value.trim(),title=$('designation').value.trim();ctx.fillStyle=p.text;ctx.font='700 '+Math.round(W*.03)+'px "Hind Siliguri",Arial';if(nm)ctx.fillText(nm,W/2,H*.91);ctx.fillStyle=p.soft;ctx.font='500 '+Math.round(W*.02)+'px Manrope,Arial';if(title)ctx.fillText(title,W/2,H*.94);ctx.fillStyle=p.accent;ctx.font='600 '+Math.round(W*.018)+'px Manrope,Arial';ctx.fillText('www.izmatravel.com',W/2,H*.975)}
+function loadPhoto(file){if(!file)return;if(!file.type.startsWith('image/')){alert('Please select an image file.');return}if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(file);const img=new Image();img.onload=function(){photo=img;render();$('status').textContent='Photo loaded successfully. Your live preview is ready.'};img.onerror=function(){photo=null;render();$('status').textContent='Could not open this photo. Please choose another image.';alert('This photo could not be opened. Please choose another image.');URL.revokeObjectURL(photoUrl);photoUrl=null};img.src=photoUrl}
 $('photo').addEventListener('change',e=>loadPhoto(e.target.files&&e.target.files[0]));
-['fit','position','quality','occasion','name','designation','message'].forEach(id=>$(id).addEventListener('input',render));
-
-$('reset').addEventListener('click',()=>{$('photo').value='';photo=null;$('fit').value='cover';$('position').value='center';$('format').value='square';$('quality').value='1080';$('occasion').value='Warm Wishes';$('name').value='';$('designation').value='';$('message').value='Wishing you happiness, success and beautiful moments always.';theme='victory';$('occasion').value='মহান বিজয় দিবস';$('message').value='যাঁদের আত্মত্যাগে আমরা পেয়েছি স্বাধীন বাংলাদেশ, তাঁদের প্রতি রইল বিনম্র শ্রদ্ধা।';render()});
-$('download').addEventListener('click',()=>{render();canvas.toBlob(blob=>{if(!blob){alert('Could not create the image. Please try again.');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='izma-photo-card.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)},'image/png')});
-$('share').addEventListener('click',()=>{render();canvas.toBlob(async blob=>{if(!blob)return;const file=new File([blob],'izma-photo-card.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:'iZma Photo Card',files:[file]})}else{$('download').click();alert('Your card has been downloaded. You can now share it on WhatsApp or Facebook.')}}catch(err){if(err.name!=='AbortError')alert('Please download the card and share it manually.')}},'image/png')});
-$('occasion').value='মহান বিজয় দিবস';$('message').value='যাঁদের আত্মত্যাগে আমরা পেয়েছি স্বাধীন বাংলাদেশ, তাঁদের প্রতি রইল বিনম্র শ্রদ্ধা।';render();
+['fit','position','format','quality','theme','occasion','name','designation','message'].forEach(id=>$(id).addEventListener('input',render));
+$('reset').addEventListener('click',function(){if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=null;photo=null;$('photo').value='';$('fit').value='cover';$('position').value='center';$('format').value='5x7';$('quality').value='1500';$('theme').value='victory';$('occasion').value='মহান বিজয় দিবস';$('name').value='';$('designation').value='';$('message').value='যাঁদের আত্মত্যাগে আমরা পেয়েছি স্বাধীন বাংলাদেশ, তাঁদের প্রতি রইল বিনম্র শ্রদ্ধা।';$('status').textContent='Settings reset. Upload a photo to begin.';render()});
+function downloadCard(){render();try{const a=document.createElement('a');a.download='izma-photo-card.png';a.href=canvas.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();$('status').textContent='Your PNG card has been downloaded.'}catch(err){$('status').textContent='Download failed in this browser. Please try Chrome or Edge.';alert('Could not download the card. Please try another browser or reduce image quality.');}}
+$('download').addEventListener('click',downloadCard);
+$('share').addEventListener('click',function(){render();canvas.toBlob(async function(blob){if(!blob){downloadCard();return}const file=new File([blob],'izma-photo-card.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:'iZma Photo Card',files:[file]})}else{downloadCard();$('status').textContent='Card downloaded. You can now share it on WhatsApp or Facebook.'}}catch(err){if(err.name!=='AbortError')downloadCard()}},'image/png')});
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(render)}render();
 })();
 </script>
 </body></html>
