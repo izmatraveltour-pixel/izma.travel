@@ -90,7 +90,14 @@ ctx.fillStyle='#fff';ctx.font='700 37px "Hind Siliguri",Arial';ctx.fillText('ল
 ctx.fillStyle='#075b2c';ctx.fillRect(0,1380,W,132);ctx.fillStyle='#fff';ctx.font='700 32px Manrope,Arial';ctx.fillText('WhatsApp  510880809     |     0558144478',540,1457);ctx.font='600 22px Manrope,Arial';ctx.fillText('iZma Travel & Tour  •  www.izmatravel.com',540,1492);
 }function render(){
 const [W,H]=dims();if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H}
-const p=palettes[theme],scale=W/1080;ctx.setTransform(scale,0,0,scale,0,0);ctx.clearRect(0,0,1080,1080);
+const p=palettes[theme],scale=W/1080;ctx.setTransform(scale,0,0,scale,0,0);
+if(theme==='victory'&&$('format').value==='5x7'){
+ctx.clearRect(0,0,1080,1512);
+drawVictory();
+ctx.setTransform(1,0,0,1,0,0);
+return;
+}
+ctx.clearRect(0,0,1080,1080);
 const ratio=H/W;const isStory=ratio>1.2,isWide=ratio<.8;
 ctx.fillStyle=p.bg;ctx.fillRect(0,0,1080,1080);
 if(theme==='sky'){ctx.fillStyle='#d5edfc';ctx.fillRect(0,0,1080,1080)}
